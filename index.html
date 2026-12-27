@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>امتحان الإدارة المالية</title>
+<meta name="description" content="40 سؤال اختيار من متعدد مع الإجابة والشرح فورًا">
+<meta property="og:title" content="امتحان الإدارة المالية">
+<meta property="og:description" content="40 سؤال اختيار من متعدد مع الإجابة والشرح فورًا">
+<meta name="theme-color" content="#4fb3e8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#10223a;--soft:#4a5b70;--line:#c9d6e2;--sky:#4fb3e8;--skyink:#10223a;--org:#ff7a1a;--ok:#0b6b3a;--okbg:#dcf5e6;--no:#a81e1e;--nobg:#fde4e1;--tint:#e3f3fc;--dot:#cae8f8;--track:#3f92bf;--glass:#80c8ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1726;--ink:#eaf3fa;--soft:#a9bccf;--line:#2c4058;--sky:#14507a;--skyink:#fff;--org:#ff7a1a;--ok:#7fe0a8;--okbg:#103a29;--no:#ffaaa3;--nobg:#451c20;--tint:#0d2236;--dot:#0e2839;--track:#4f7c9b;--glass:#11405f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1726;--ink:#eaf3fa;--soft:#a9bccf;--line:#2c4058;--sky:#14507a;--skyink:#fff;--org:#ff7a1a;--ok:#7fe0a8;--okbg:#103a29;--no:#ffaaa3;--nobg:#451c20;--tint:#0d2236;--dot:#0e2839;--track:#4f7c9b;--glass:#11405f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;min-height:44px;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+[hidden]{display:none!important}.en{direction:ltr;text-align:left}
+html{overflow-x:hidden}.go{background:var(--org)!important;border:0!important;color:#10223a!important;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sky);color:var(--skyink);padding-block:22px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;font-weight:600;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{background:none;border:2px solid currentColor;padding:0 14px;font-size:14px;flex:none}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{padding:0;font-weight:500;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.pick button,.seg button{background:var(--glass);border:2px solid transparent;padding:8px 14px}
+.pick button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;direction:ltr;text-align:left;font-size:15px;line-height:1.35}
+.pick b{font-size:22px;font-weight:600}
+[aria-pressed=true]{background:var(--bg)!important;color:var(--ink);border-color:var(--org)!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 90px}
+#begin{width:100%;font-size:19px;min-height:56px;margin-top:24px}
+#hud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:14px}
+.stat{display:flex;flex-wrap:wrap;gap:2px 24px}.stat b{font-size:22px;font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--track);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--org);transition:width .3s}
+#clock{position:relative;width:76px;height:76px}#clock svg{width:100%;height:100%;transform:rotate(-90deg)}#clock circle{fill:var(--bg);stroke:var(--track);stroke-width:7}#clock circle+circle{fill:none;stroke:var(--org)}
+#clock b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:600;color:var(--ink)}#clock.low b{color:var(--no);animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+</style>
+<header class="band"><div class="in">
+<div class="top"><h1>امتحان الإدارة المالية</h1><button type="button" id="snd" aria-pressed="false">الصوت</button></div>
+<div id="setup">
+<fieldset><legend>اختر الفصول</legend><div class="pick" id="chs"></div></fieldset>
+<fieldset><legend>عدد الأسئلة</legend><div class="seg" id="num"></div></fieldset>
+<fieldset><legend>الوقت لكل سؤال</legend><div class="seg" id="sec"></div></fieldset>
+<button type="button" class="go" id="begin">ابدأ الامتحان</button></div>
+<div id="hud" hidden><div><div class="stat"><span>سؤال <b id="pos"></b></span><span>صحيحة <b id="good"></b></span><span>متتالية <b id="run"></b></span></div><div class="bar"><i id="pb"></i></div></div>
+<div id="clock" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34"/><circle id="arc" cx="38" cy="38" r="34" pathLength="100" stroke-dasharray="100"/></svg><b id="tick"></b></div></div>
+</div></header>
+<style>
+main{padding-block:26px 36px}
+.meta{color:var(--soft);font-size:14px;margin:0}
+h2{font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:500;margin:8px 0 20px}h2:focus{outline:0}
+.new{animation:enter .28s ease-out}@keyframes enter{from{opacity:0;transform:translateX(-28px)}}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;width:100%;padding:13px 14px;margin-bottom:10px;background:none;border:1.5px solid var(--line);direction:ltr;text-align:left;line-height:1.5;transition:transform .12s,border-color .12s}
+.opt>b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--dot);font-weight:500}
+.opt>span{padding-top:4px}.opt:not(:disabled):active{transform:scale(.985)}.opt:disabled{cursor:default;color:var(--ink)}
+.opt small{display:block;font-size:14px;font-weight:600;direction:rtl;text-align:left}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok small{color:var(--ok)}.opt.ok>b{background:var(--ok);color:var(--bg)}
+.opt.no{background:var(--nobg);border-color:var(--no)}.opt.no small{color:var(--no)}.opt.no>b{background:var(--no);color:var(--bg)}
+.just .ok{animation:pop .4s}.just .no{animation:shake .4s}.just .why{animation:rise .35s}
+@keyframes pop{40%{transform:scale(1.025)}}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.why{padding:14px 16px;border-radius:8px;background:var(--tint);margin-top:6px}.why p{margin:2px 0 0}.why .key{margin-top:10px;line-height:1.55}.why strong{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.nav button{padding:0 20px;border:1.5px solid var(--line);background:none}.nav button:disabled{opacity:.4;cursor:default}.nav .go{flex:0 1 220px}.nav .end{margin-inline-start:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.map button{border:1.5px solid var(--line);background:none;padding:0;font-size:14px}.map .ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.map .no{background:var(--nobg);color:var(--no);border-color:var(--no);text-decoration:line-through}.map [aria-current]{box-shadow:0 0 0 3px var(--org)}
+.score{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.score>b{font-size:clamp(64px,13vw,120px);line-height:1;font-weight:600;color:var(--ink)}.score h2{font-size:clamp(24px,3.4vw,34px);font-weight:600;margin:0}.score p{margin:4px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;margin-top:14px}.row .en{font-size:15px}.row div{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.row i{display:block;height:100%;background:var(--sky)}
+h3{font-size:22px;font-weight:600;margin:36px 0 4px}.miss{padding-block:16px;border-bottom:1px solid var(--line)}.miss p{margin:0 0 6px}.miss .q{font-weight:500}.miss .y{color:var(--no)}.miss .r{color:var(--ok)}
+.bit{position:fixed;top:-20px;width:10px;height:16px;opacity:0;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{0%{opacity:1}100%{opacity:.6;transform:translateY(105vh) rotate(720deg)}}
+footer{color:var(--soft);font-size:14px;padding-block:0 32px}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--org);transform:translateX(4px)}}
+@media(max-width:600px){header{padding-block:14px}h1{font-size:22px}main{padding-block:18px 28px}fieldset{margin-top:14px}.pick{gap:6px}.pick button{padding:6px 12px;font-size:14px}#begin{position:sticky;bottom:12px;margin-top:16px;box-shadow:0 4px 14px rgba(16,34,58,.35)}
+#hud{margin-top:8px}#clock{width:58px;height:58px}#clock b{font-size:19px}.stat{gap:0 14px;font-size:14px}.stat b{font-size:18px}h2{margin-bottom:14px}
+.ex .nav{position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);flex-wrap:nowrap;gap:8px}.ex .nav button{padding:0 10px;font-size:15px}.ex .nav .go{flex:1 1 auto}}
+</style>
+<main class="band" id="main" hidden><div class="in"><section id="view"></section><nav id="map" class="map" aria-label="كل الأسئلة"></nav></div></main>
+<footer class="band"><div class="in" style="padding-top:20px">الأسئلة من بنك أسئلة الإدارة المالية ونموذج إجابته. الشرح العربي مُعدّ بمساعدة الذكاء الاصطناعي، والشرح الإنجليزي منقول من نموذج الإجابة.</div></footer>
+<script id="data" type="application/json">{
+"ch": [
+"Introduction to Financial Decision-Making",
+"Financial Statements & Sources and Uses of Funds",
+"Financial Analysis & Financial Planning and Control",
+"Working Capital Management (Current Assets)",
+"Short-Term Sources of Funding & Effective Borrowing Cost",
+"Short-Term Financial Planning & Estimated Financial Statements",
+"Capital Structure, Leverage & Cost of Capital",
+"Capital Budgeting & Project Evaluation"
+],
+"q": [
+{
+"c": 1,
+"q": "What is the primary overarching objective of financial activity in private business organizations?",
+"o": [
+"Maximizing short-term accounting sales volume regardless of risk",
+"Maximizing shareholder wealth by increasing the market value of the share",
+"Minimizing total liabilities to zero across all operating cycles",
+"Maintaining maximum idle cash reserves in bank accounts"
+],
+"a": 1,
+"w": "الهدف الأساسي هو تعظيم ثروة المساهمين (Shareholder wealth) من خلال رفع القيمة السوقية للسهم، وليس مجرد زيادة المبيعات أو تكديس النقدية.",
+"s": "Shareholder wealth maximization depends on maximizing expected share return at an acceptable level of risk, directly elevating the stock price."
+},
+{
+"c": 1,
+"q": "In the financial market, how do the roles of the family sector and the private business sector shift compared to the real market?",
+"o": [
+"Both sectors act exclusively as suppliers of capital",
+"The family sector represents the supply of funds (savers), while the private sector represents the demand for funds",
+"The private sector supplies liquidity while the family sector demands long-term bonds",
+"The government sector acts as the primary supplier of household savings"
+],
+"a": 1,
+"w": "في السوق المالي تنعكس الأدوار: القطاع العائلي يدّخر فيعرض الأموال، وقطاع الأعمال الخاص يطلبها لتمويل استثماراته.",
+"s": "In the real market, households demand goods/services and firms supply them; in the financial market, household savings supply liquidity demanded by firms and government."
+},
+{
+"c": 1,
+"q": "According to the Fisher equation presented in Chapter 1, what must hold true in a free economy for savers to remain willing to save?",
+"o": [
+"The nominal interest rate must be lower than the inflation rate",
+"The real interest rate must be positive (nominal interest rate > inflation rate)",
+"The inflation rate must equal zero",
+"The liquidity risk bonus must be negative"
+],
+"a": 1,
+"w": "المدّخر يستمر في الادخار فقط إذا كان سعر الفائدة الحقيقي موجبًا، أي أن الفائدة الاسمية أعلى من معدل التضخم، وإلا تآكلت القوة الشرائية لمدخراته.",
+"s": "Nominal (risk-free) interest rate = Real interest rate + Inflation rate. A positive real interest rate preserves purchasing power and incentivizes saving."
+},
+{
+"c": 1,
+"q": "Which historical stage of financial management development (late 1970s–1980s) witnessed the collapse of the Bretton Woods system, the 1973 energy crisis, and the rise of financial engineering and derivatives?",
+"o": [
+"First Stage (pre-1920s)",
+"Second Stage (1929 Depression to WWII)",
+"Fourth Stage (Post-1973 and Bretton Woods abolition)",
+"Third Stage (Post-WWII reconstruction)"
+],
+"a": 2,
+"w": "انهيار نظام بريتون وودز وأزمة الطاقة 1973 وظهور الهندسة المالية والمشتقات كلها من سمات المرحلة الرابعة (ما بعد 1973).",
+"s": "The abolition of fixed exchange rates and the 1973 oil shock triggered severe interest-rate and exchange-rate volatility, spurring derivatives and financial engineering."
+},
+{
+"c": 1,
+"q": "Which legal form of business organization is characterized by limited liability for all owners, separation of ownership from management, and share tradability on a stock exchange?",
+"o": [
+"Sole proprietorship",
+"General partnership",
+"Publicly offered corporation (joint-stock company)",
+"Simple partnership (general partner role)"
+],
+"a": 2,
+"w": "شركة المساهمة المطروحة للاكتتاب العام هي التي تجمع بين المسؤولية المحدودة لكل الملاك، وفصل الملكية عن الإدارة، وتداول الأسهم في البورصة.",
+"s": "Public corporations limit shareholders' liability to their paid-in share capital and separate ownership (shareholders) from management (Board of Directors)."
+},
+{
+"c": 2,
+"q": "Which of the following correctly distinguishes the Accounting Basis from the Monetary Basis?",
+"o": [
+"Accounting basis decides what can be recorded; monetary basis decides when to record it",
+"Accounting basis determines WHEN a transaction is recognized; monetary basis determines WHAT can be recorded in money terms",
+"Both principles apply exclusively to cash-basis accounting",
+"Monetary basis includes qualitative items such as employee morale on the balance sheet"
+],
+"a": 1,
+"w": "الأساس المحاسبي يحدد متى (WHEN) تُسجَّل العملية، والأساس النقدي يحدد ماذا (WHAT) يمكن تسجيله، أي ما يمكن قياسه بالنقود.",
+"s": "Accounting basis governs the timing of recognition (accrual vs. cash), whereas the monetary basis restricts accounting records to items measurable in money."
+},
+{
+"c": 2,
+"q": "In preparing a Statement of Sources and Uses of Funds, which of the following represents a SOURCE of funds?",
+"o": [
+"An increase in Accounts Receivable",
+"A decrease in Accounts Payable",
+"A decrease in Inventory or an increase in Long-Term Debt",
+"Payment of cash dividends to shareholders"
+],
+"a": 2,
+"w": "نقص الأصول (مثل المخزون) أو زيادة الالتزامات (مثل الديون طويلة الأجل) مصدر للأموال. أما زيادة العملاء ونقص الموردين وتوزيع الأرباح فهي استخدامات.",
+"s": "Under the governing rule, a Source of Funds arises from any decrease in an asset (releasing cash) or any increase in a liability/equity account."
+},
+{
+"c": 2,
+"q": "Why is Depreciation Expense added back to Net Income when calculating operating funds generated in the Sources and Uses of Funds statement?",
+"o": [
+"Because depreciation is a cash inflow from tax authorities",
+"Because depreciation is a non-cash operating expense deducted on the accrual income statement that involved no actual cash outflow",
+"Because fixed assets appreciate over time",
+"Because depreciation increases current liabilities"
+],
+"a": 1,
+"w": "الإهلاك مصروف غير نقدي: خُصم من الربح في قائمة الدخل دون خروج نقدية فعلية، لذلك يُضاف مرة أخرى إلى صافي الربح.",
+"s": "Depreciation reduces accounting net profit on an accrual basis without consuming cash during the period, so it must be added back to determine cash flow from operations."
+},
+{
+"c": 2,
+"q": "Which statement accurately contrasts a Sources and Uses of Funds Statement with an Operating Budget?",
+"o": [
+"A budget must always balance to zero, whereas Sources and Uses shows net profit",
+"Sources and Uses maps historical/one-time capital acquisition and deployment (Sources = Uses), whereas a budget tracks recurring operational revenues and expenses",
+"Sources and Uses ignores balance sheet changes",
+"A budget is prepared only once at company liquidation"
+],
+"a": 1,
+"w": "قائمة المصادر والاستخدامات توضح من أين جاءت الأموال وأين ذهبت، ويتساوى فيها الجانبان. أما الموازنة فتتابع الإيرادات والمصروفات التشغيلية المتكررة.",
+"s": "Sources and Uses reconciles fund flows where total sources equal total uses; a budget forecasts periodic revenues minus expenses to project surplus or deficit."
+},
+{
+"c": 2,
+"q": "In Gulf Contracting Company's 2001–2002 analysis, total assets grew by EGP 8.2 million, yet total Sources and Uses of Funds equaled EGP 14.6 million. Why?",
+"o": [
+"An arithmetic error occurred in summing subtotals",
+"Total Sources and Uses captures all individual asset/liability inflows and outflows (including cash drawdown and depreciation), not merely the net change in total assets",
+"Retained earnings were excluded from equity",
+"Fixed assets were recorded at market value"
+],
+"a": 1,
+"w": "إجمالي المصادر والاستخدامات يجمع كل التدفقات لكل بند، بما فيها السحب من النقدية والإهلاك، بينما 8.2 مليون هي صافي التغير في إجمالي الأصول فقط.",
+"s": "Analyzing individual line-item movements (e.g., cash decrease of 5.9M + depreciation 0.5M + liability increases 8.2M = 14.6M) reveals the full gross movement of funds."
+},
+{
+"c": 3,
+"q": "According to the DuPont Financial Ratios Framework Map, Return on Equity (ROE) is decomposed into which three multiplicative components?",
+"o": [
+"Current Ratio × Inventory Turnover × Debt Ratio",
+"Net Profit Margin × Total Asset Turnover × Financial Leverage Multiplier",
+"Gross Profit Margin × Fixed Asset Turnover × Interest Coverage",
+"Quick Ratio × Return on Assets × Market-to-Book Ratio"
+],
+"a": 1,
+"w": "معادلة دوبونت: `ROE = Net Profit Margin × Total Asset Turnover × Financial Leverage Multiplier`",
+"s": "DuPont Identity: ROE = (Net Income / Sales) × (Sales / Total Assets) × (Total Assets / Total Equity) = ROA × Leverage Multiplier."
+},
+{
+"c": 3,
+"q": "In the case of Al-Najah Industrial Company (2003), the Current Ratio was 2.5x (vs. 1.5x industry average), while the Quick Ratio was 1.3x (vs. 1.2x industry average). What does this divergence indicate?",
+"o": [
+"The company faces an acute shortage of cash and receivables",
+"The company holds excessive, slow-moving inventory tying up idle funds",
+"The company has zero short-term liabilities",
+"Inventory turnover is twice as fast as the industry benchmark"
+],
+"a": 1,
+"w": "نسبة التداول أعلى كثيرًا من الصناعة بينما النسبة السريعة قريبة منها. الفرق بين النسبتين هو المخزون، إذن الشركة تحتفظ بمخزون زائد بطيء الحركة.",
+"s": "Because Quick Ratio excludes inventory and aligns closely with the industry (1.3x vs. 1.2x), the inflated Current Ratio (2.5x) proves excessive inventory accumulation."
+},
+{
+"c": 3,
+"q": "How did Al-Najah Industrial Company achieve an ROE (2.7%) close to the industry average (3.0%) despite having an ROA (1.15%) less than half the industry average (2.40%)?",
+"o": [
+"By maintaining superior operating profit margins",
+"Through heavy financial leverage (Debt-to-Assets of 57.0% vs. 24.5% industry), which magnified ROE while exposing the firm to high default risk",
+"By selling fixed assets for extraordinary capital gains",
+"By eliminating all interest expenses"
+],
+"a": 1,
+"w": "الرافعة المالية المرتفعة (57% ديون مقابل 24.5% للصناعة) ضخّمت العائد على حقوق الملكية رغم ضعف العائد على الأصول، لكنها رفعت خطر التعثر.",
+"s": "High debt leverage boosted ROE via the leverage multiplier, but pushed Debt-to-Assets to a hazardous 57% and depressed interest coverage to 1.65x."
+},
+{
+"c": 3,
+"q": "Which financial ratio specifically measures a company's ability to meet its annual debt interest obligations from operating profits?",
+"o": [
+"Market-to-Book Ratio",
+"Interest Coverage Ratio (EBIT / Interest Expense)",
+"Accounts Receivable Turnover",
+"Quick (Acid-Test) Ratio"
+],
+"a": 1,
+"w": "نسبة تغطية الفوائد تقيس عدد مرات تغطية ربح التشغيل للفوائد: `EBIT ÷ Interest Expense`",
+"s": "Interest Coverage Ratio = EBIT ÷ Interest Expense; higher values indicate stronger operating cushion to service debt interest."
+},
+{
+"c": 3,
+"q": "In the comparative study of Alexandria vs. Cairo Pharmaceuticals (1998), why was Alexandria Pharmaceuticals rated operationally superior?",
+"o": [
+"Cairo had a higher Current Ratio of 3.99x",
+"Alexandria achieved significantly higher ROE (48.41% vs. 14.62%), ROA (20.47% vs. 8.81%), and Fixed Asset Turnover (4.16x vs. 1.81x) without holding excessive idle cash",
+"Cairo had negative Market Value Added",
+"Alexandria paid zero dividends"
+],
+"a": 1,
+"w": "الإسكندرية للأدوية تفوقت في ROE وROA ومعدل دوران الأصول الثابتة معًا، ودون الاحتفاظ بنقدية عاطلة. ارتفاع نسبة تداول شركة القاهرة ليس تفوقًا تشغيليًا.",
+"s": "Alexandria generated higher asset productivity and shareholder returns with a leaner asset base, whereas Cairo suffered from EGP 105.1M in idle cash."
+},
+{
+"c": 4,
+"q": "How is Permanent Working Capital distinguished from Volatile (Variable) Working Capital?",
+"o": [
+"Permanent working capital consists of fixed machinery; volatile working capital consists of common stock",
+"Permanent working capital is the minimum baseline of current assets required year-round, while volatile working capital fluctuates with seasonal production and sales peaks",
+"Permanent working capital is always negative",
+"Volatile working capital never changes across seasons"
+],
+"a": 1,
+"w": "رأس المال العامل الدائم هو الحد الأدنى من الأصول المتداولة المطلوب طوال العام، أما المتغير فيرتفع وينخفض مع مواسم الإنتاج والبيع.",
+"s": "Permanent working capital sustains baseline operations throughout the year, whereas variable working capital rises and falls with seasonal demand."
+},
+{
+"c": 4,
+"q": "What is the correct formula for calculating the Cash Conversion Cycle (CCC)?",
+"o": [
+"CCC = DIO + DSO + DPO",
+"CCC = DIO − DSO + DPO",
+"CCC = DIO + DSO − DPO",
+"CCC = DSO − DIO − DPO"
+],
+"a": 2,
+"w": "أيام بقاء المخزون + أيام تحصيل العملاء − أيام سداد الموردين: `CCC = DIO + DSO − DPO`",
+"s": "CCC = Days Inventory Outstanding (DIO) + Days Sales Outstanding (DSO) − Days Payable Outstanding (DPO)."
+},
+{
+"c": 4,
+"q": "What does a Negative Cash Conversion Cycle (CCC < 0 days, as achieved by companies like Amazon or Apple) signify?",
+"o": [
+"The company is technically insolvent and cannot pay suppliers",
+"Customers pay upfront before the company has to pay its suppliers, turning working capital into a net cash generator",
+"Inventory sits unsold in warehouses for over a year",
+"Accounts receivable exceed annual sales"
+],
+"a": 1,
+"w": "الدورة السالبة تعني أن العملاء يدفعون قبل موعد سداد الموردين، فيصبح رأس المال العامل مصدرًا للنقدية.",
+"s": "When DPO exceeds (DIO + DSO), the firm collects cash from customers faster than it disburses cash to vendors, self-financing growth."
+},
+{
+"c": 4,
+"q": "In the Supply Chain & Production Operations Framework (Figure 4/2), which function directly translates customer wishes and orders into engineering specifications, MPS, and MRP?",
+"o": [
+"Logistics & Distribution",
+"Production Planning",
+"Accounting & Auditing",
+"External Auditing"
+],
+"a": 1,
+"w": "تخطيط الإنتاج هو الذي يحوّل طلبات العملاء إلى مواصفات هندسية وجدول إنتاج رئيسي (MPS) وتخطيط احتياجات المواد (MRP).",
+"s": "Production Planning converts market demand forecasts from Marketing & Sales into Master Production Schedules (MPS) and Material Requirements Planning (MRP)."
+},
+{
+"c": 4,
+"q": "In Al-Huda Wholesale Trading Company's weighted credit scoring evaluation, the customer scored 0.615 points. Under the firm's credit classification table, what decision applies?",
+"o": [
+"Reject credit entirely (Very Weak)",
+"Classify as 'Good' (0.60 to 0.80) and grant a credit limit of EGP 500,000",
+"Classify as 'Excellent' and grant EGP 1,000,000",
+"Classify as 'Acceptable' and grant EGP 100,000"
+],
+"a": 1,
+"w": "الدرجة 0.615 تقع بين 0.60 و0.80، أي تصنيف «جيد» بحد ائتماني 500,000 جنيه.",
+"s": "Scores between 0.60 and 0.80 fall into the 'Good' tier, qualifying for a half-million-pound (EGP 500,000) credit ceiling rather than the requested EGP 1M."
+},
+{
+"c": 5,
+"q": "Why are Accruals (such as accrued wages and accrued taxes) and Accounts Payable considered 'spontaneous' (automatic) sources of short-term financing?",
+"o": [
+"They require formal underwriting by investment banks",
+"They expand automatically as the firm's production and sales activity grows",
+"They carry the highest nominal interest rates in the market",
+"They are repaid over ten-year maturities"
+],
+"a": 1,
+"w": "المستحقات والموردون يزيدون تلقائيًا مع نمو الإنتاج والمبيعات دون حاجة إلى التفاوض على تمويل جديد، ولهذا تسمى مصادر تلقائية.",
+"s": "As operational volume rises, daily credit purchases and accrued payroll/taxes increase naturally without new loan negotiations."
+},
+{
+"c": 5,
+"q": "What is the key difference between Pledging Accounts Receivable (with recourse) and Factoring Accounts Receivable?",
+"o": [
+"In pledging, the lender assumes all default risk; in factoring, the borrower retains default risk",
+"In pledging, receivables serve as loan collateral and the borrower bears non-payment risk; in factoring, receivables are sold outright to the factor who assumes collection and default risk",
+"Factoring is illegal in commercial banking",
+"Pledging applies exclusively to real estate mortgages"
+],
+"a": 1,
+"w": "في الرهن (Pledging) تكون حسابات العملاء ضمانًا للقرض ويتحمل المقترض خطر عدم السداد. في الفاكتورنج (Factoring) تُباع نهائيًا ويتحمل المشتري التحصيل والمخاطر.",
+"s": "Factoring is an outright sale of invoices (usually without recourse) where the factor absorbs credit losses in exchange for a factoring fee and discount."
+},
+{
+"c": 5,
+"q": "Under a Conservative Working Capital Financing Policy, how are fixed assets, permanent current assets, and seasonal (fluctuating) current assets financed?",
+"o": [
+"Entirely through short-term bank overdrafts",
+"Entirely through long-term capital (equity and long-term debt), with off-peak surplus cash parked in marketable securities",
+"Fixed assets are financed with trade credit",
+"Permanent current assets are left unfinanced"
+],
+"a": 1,
+"w": "السياسة المتحفظة تموّل كل الأصول، حتى الموسمية، من مصادر طويلة الأجل، وتستثمر الفائض خارج الموسم في أوراق مالية قابلة للتسويق.",
+"s": "As illustrated in Chapter 5, the Conservative Policy eliminates short-term debt ($0), maximizing safety at the expense of lower ROE."
+},
+{
+"c": 5,
+"q": "Which working capital policy finances all fluctuating current assets AND a portion of permanent current assets using short-term debt, thereby maximizing ROE while elevating refinancing risk?",
+"o": [
+"Conservative Policy",
+"Aggressive Policy",
+"Zero-Leverage Policy",
+"Maturity-Matching Policy"
+],
+"a": 1,
+"w": "السياسة الجريئة تموّل الأصول المتداولة المتغيرة وجزءًا من الدائمة بديون قصيرة الأجل، فيرتفع العائد ومعه خطر إعادة التمويل.",
+"s": "In the Aggressive Policy chart, the long-term financing line cuts below permanent current assets, relying heavily on cheaper short-term loans."
+},
+{
+"c": 5,
+"q": "In the U.S. financial market, what is Commercial Paper?",
+"o": [
+"A secured mortgage loan backed by warehouse inventory",
+"An unsecured short-term promissory note (1 to 9 months) issued at a discount by large, reputable corporations with equity exceeding $100 million",
+"A government treasury bond with a 30-year maturity",
+"A retail installment contract for consumer appliances"
+],
+"a": 1,
+"w": "الورقة التجارية سند إذني قصير الأجل غير مضمون، يُباع بخصم وتصدره الشركات الكبيرة ذات السمعة القوية.",
+"s": "Commercial paper bypasses commercial banks at rates below the prime rate, restricted to top-tier corporations with high credit ratings."
+},
+{
+"c": 6,
+"q": "What is the foundational starting point for preparing all short-term financial plans, pro forma statements, and cash budgets?",
+"o": [
+"Historical depreciation schedules",
+"Expected future sales volume and selling prices (sales forecast)",
+"Long-term bond indenture covenants",
+"Last year's tax assessment"
+],
+"a": 1,
+"w": "كل الخطط المالية تبدأ من التنبؤ بالمبيعات (الكمية والسعر)، لأن الإنتاج والمخزون والعملاء والنقدية كلها مبنية عليه.",
+"s": "Expected sales drive production schedules, variable costs, working capital requirements, cash inflows, and asset capacity decisions."
+},
+{
+"c": 6,
+"q": "Why does the Estimated Income Statement differ from the Cash Budget for the exact same fiscal period?",
+"o": [
+"The Income Statement is prepared on an accrual basis (including non-cash depreciation and credit sales), while the Cash Budget tracks actual cash receipts and disbursements on a cash basis",
+"The Cash Budget ignores sales revenue",
+"The Income Statement excludes taxes and interest",
+"The Cash Budget includes depreciation expense"
+],
+"a": 0,
+"w": "قائمة الدخل التقديرية على أساس الاستحقاق فتشمل الإهلاك والمبيعات الآجلة، أما الموازنة النقدية فترصد المقبوضات والمدفوعات الفعلية فقط.",
+"s": "For example, 40% of December credit sales appear in December's Income Statement but enter the Cash Budget in January when cash is collected."
+},
+{
+"c": 6,
+"q": "In preparing a Pro Forma Balance Sheet (such as Gulf Company's 2001 budget), what role does the Marketable Securities Portfolio play when adopting a conservative policy?",
+"o": [
+"It remains permanently frozen",
+"It acts as the balancing/plug account—liquidated to fund asset expansion or rebuilt when excess cash surpluses arise",
+"It is reclassified as long-term debt",
+"It is deducted from paid-in capital"
+],
+"a": 1,
+"w": "محفظة الأوراق المالية هي حساب الموازنة (Plug): تُباع لتمويل التوسع، ويُعاد بناؤها عند وجود فائض نقدي.",
+"s": "Under a conservative policy without new short-term borrowing, surplus liquidity builds the securities portfolio and deficits liquidate it to balance Assets = Liabilities + Equity."
+},
+{
+"c": 6,
+"q": "In the Treasury Manager exercise (Chapter 6), why was the CFO's proposal to borrow EGP 300,000 in January and repay it in full at the end of December flawed despite securing a 5% interest rate?",
+"o": [
+"Because 5% is higher than market rates",
+"Because cumulative cash deficits totaled only EGP 200,000 spread across Months 1–4, and cash surpluses starting in Month 5 (May) allowed early installment repayment",
+"Because banks do not lend in January",
+"Because cash surpluses cannot be used to repay debt"
+],
+"a": 1,
+"w": "العجز التراكمي 200,000 جنيه فقط وموزع على الشهور 1–4، ثم يبدأ الفائض من مايو. اقتراض 300,000 لعام كامل يعني فوائد على أموال لا تحتاجها الشركة.",
+"s": "Borrowing excess funds (300k vs. 200k needed) upfront and holding them through surplus months (Months 5–8) wastes substantial interest expense."
+},
+{
+"c": 6,
+"q": "In the Makkah General Services Company case, management set annual budget growth targets conservatively at 5% (achieving >100% of target) rather than competitors' aggressive 10% target. What is the key financial planning takeaway?",
+"o": [
+"Conservative, realistic sales estimates prevent over-investment in idle fixed capacity and excess inventory while keeping liquidity aligned with actual demand",
+"Setting unrealistic 10% targets automatically generates higher cash profits",
+"Working capital has no relationship to fixed assets",
+"Competitors always outperform conservative firms"
+],
+"a": 0,
+"w": "التقديرات المتحفظة والواقعية تمنع الإفراط في الاستثمار في طاقة عاطلة ومخزون زائد، وتُبقي السيولة متوافقة مع الطلب الفعلي.",
+"s": "Overestimating sales leads to excess capacity, trapped inventory, and liquidity crises; realistic budgeting aligns resource commitments with achievable execution."
+},
+{
+"c": 7,
+"q": "According to Modigliani and Miller (M&M) Proposition I in a world WITHOUT corporate taxes or market imperfections, what determines the total value of a firm?",
+"o": [
+"The ratio of debt to equity in its capital structure",
+"The firm's real investment decisions and operating earning power, not its financing mix",
+"The dividend payout percentage",
+"The nominal par value of common shares"
+],
+"a": 1,
+"w": "بدون ضرائب، قيمة الشركة تتحدد بقراراتها الاستثمارية وقدرتها على تحقيق أرباح تشغيلية، وليس بطريقة التمويل.",
+"s": "Using the 'pizza circle' analogy, slicing the firm into different debt/equity proportions does not change the total size of the pie in the absence of taxes."
+},
+{
+"c": 7,
+"q": "In M&M theory WITHOUT taxes, why does adding cheaper debt fail to increase firm value?",
+"o": [
+"Because debt interest is tax-deductible",
+"Because higher financial risk causes shareholders to demand a higher required return on equity, exactly offsetting the lower cost of debt",
+"Because banks prohibit debt above 10%",
+"Because operating profit automatically drops"
+],
+"a": 1,
+"w": "زيادة الدين ترفع المخاطر المالية فيطلب المساهمون عائدًا أعلى، وهذا يلغي تمامًا ميزة انخفاض تكلفة الدين.",
+"s": "The rise in the cost of equity capital neutralizes any apparent savings from lower-cost debt financing."
+},
+{
+"c": 7,
+"q": "When corporate taxes ARE introduced (M&M with taxes), how does moderate debt financing increase Earnings Per Share (EPS) and firm value?",
+"o": [
+"By increasing operating sales revenue",
+"Through the interest tax shield—since debt interest is deducted before taxes, reducing the corporate tax bill and increasing income available to shareholders",
+"By eliminating fixed operating costs",
+"By reducing the number of assets required"
+],
+"a": 1,
+"w": "الفوائد تُخصم قبل الضريبة فتقل الضريبة المدفوعة. هذا هو الوفر الضريبي (Interest tax shield) الذي يزيد الدخل المتاح للمساهمين.",
+"s": "Comparing Case 2 (no debt, EPS = 140) and Case 5 (50% debt at 10%, 30% tax, EPS = 210) demonstrates how the tax deductibility of interest boosts EPS."
+},
+{
+"c": 7,
+"q": "What defines the 'Financial Break-Even / Optimal Debt Point' described in Chapter 7?",
+"o": [
+"The point where fixed operating costs equal variable costs",
+"The point where the marginal tax shield savings from additional debt are exactly offset by the rising default-risk interest premium demanded by lenders",
+"The point where EBIT equals zero",
+"The point where corporate taxes reach 100%"
+],
+"a": 1,
+"w": "عند هذه النقطة يتساوى الوفر الضريبي الحدّي من الدين الإضافي مع زيادة علاوة خطر التعثر التي يطلبها المقرضون.",
+"s": "Beyond this threshold, rising lender risk premiums outweigh tax shield benefits, causing EPS and share value to decline."
+},
+{
+"c": 7,
+"q": "Which types of industries typically maintain LOWER debt-to-equity ratios according to Chapter 7?",
+"o": [
+"Hotels, real estate contracting, and aircraft manufacturing",
+"Software, pharmaceuticals, R&D-intensive firms, and companies with high intangible human-capital assets (e.g., Microsoft)",
+"Metalworking and heavy transportation",
+"Regulated utilities with tangible collateral"
+],
+"a": 1,
+"w": "الشركات المعتمدة على أصول غير ملموسة وبحث وتطوير (برمجيات وأدوية) تملك ضمانات ملموسة أقل، فتميل إلى ديون أقل.",
+"s": "Firms reliant on intangible intellectual assets or specialized assets lacking secondary liquidation markets suffer severe value loss in financial distress and thus use less debt."
+},
+{
+"c": 8,
+"q": "How does an asset's 'Economic Life' differ from its physical 'Service (Operational) Life'?",
+"o": [
+"Service life is always shorter than economic life",
+"Economic life ends when rising maintenance costs or technological obsolescence make operating the asset unprofitable, even if it still functions physically",
+"Land has an economic life of exactly five years",
+"Technological aging has no impact on economic life"
+],
+"a": 1,
+"w": "العمر الاقتصادي ينتهي عندما يصبح التشغيل غير مربح بسبب ارتفاع الصيانة أو التقادم التكنولوجي، حتى لو كان الأصل يعمل فعليًا.",
+"s": "A machine or vehicle may run physically for decades, but high maintenance expenses or superior competitor technology terminates its profitable economic life."
+},
+{
+"c": 8,
+"q": "What is the primary limitation of the simple (undiscounted) Payback Period method?",
+"o": [
+"It is too complex to compute without supercomputers",
+"It ignores the time value of money and disregards cash flows occurring after the payback date",
+"It always rejects profitable projects",
+"It requires knowing the Internal Rate of Return first"
+],
+"a": 1,
+"w": "فترة الاسترداد البسيطة تتجاهل القيمة الزمنية للنقود، وتتجاهل التدفقات النقدية بعد تاريخ الاسترداد.",
+"s": "Simple payback sums nominal cash flows without discounting future receipts and ignores post-recovery profitability."
+},
+{
+"c": 8,
+"q": "Under the Net Present Value (NPV) decision rule, when should an investment project be accepted?",
+"o": [
+"When NPV < 0",
+"When NPV ≥ 0 (the present value of net operating cash inflows exceeds or equals the present value of investment outflows at the required discount rate)",
+"Whenever the discount rate is zero",
+"When cumulative nominal cash flows equal initial cost"
+],
+"a": 1,
+"w": "يُقبل المشروع إذا كان `NPV ≥ 0`، أي أن القيمة الحالية للتدفقات الداخلة تساوي أو تزيد على القيمة الحالية للاستثمارات.",
+"s": "A positive NPV indicates the project recovers initial capital, covers the risk-adjusted cost of capital, and generates net economic wealth for shareholders."
+},
+{
+"c": 8,
+"q": "How is the Internal Rate of Return (IRR) defined?",
+"o": [
+"The bank prime lending rate",
+"The exact discount rate that equates the present value of expected operating cash inflows with the present value of investment outflows (making NPV = 0)",
+"Average annual net profit divided by sales",
+"The corporate income tax rate"
+],
+"a": 1,
+"w": "معدل العائد الداخلي هو معدل الخصم الذي يجعل `NPV = 0`",
+"s": "A project is acceptable if its IRR exceeds the required risk-adjusted rate of return (hurdle rate)."
+},
+{
+"c": 8,
+"q": "In the Break-Even Analysis example (Chapter 8), a fertilizer plant had annual fixed costs of EGP 400,000, selling price of EGP 500/ton, variable cost of EGP 400/ton, and expected sales of 3,500 tons. Why was the project rejected?",
+"o": [
+"Because the contribution margin was negative",
+"Because the annual operating break-even point is 4,000 tons, exceeding the expected sales volume of 3,500 tons and guaranteeing losses",
+"Because the market gap was zero",
+"Because fixed costs were zero"
+],
+"a": 1,
+"w": "نقطة التعادل `400,000 ÷ (500 − 400) = 4,000` طن، وهي أكبر من المبيعات المتوقعة 3,500 طن، فالمشروع يحقق خسارة.",
+"s": "Break-even = 400,000 ÷ (500 − 400) = 4,000 tons. Since expected sales (3,500 tons) fall short of 4,000 tons, the project operates in the loss zone."
+}
+]
+}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),Q=D.q,CH=D.ch,$=i=>document.getElementById(i),KEY='finexam1';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/`([^`]+)`/g,'<bdi dir="ltr">$1</bdi>');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ans: chosen option index, or -1 when time ran out. left: seconds remaining per question.
+let S={v:4,on:'setup',chs:[1,2,3,4,5,6,7,8],num:0,sec:60,snd:true,list:[],i:0,ans:{},ord:{},left:{},run:0,max:0};
+let ac=null,last=0;
+const id=()=>S.list[S.i],did=q=>q in S.ans,right=q=>S.ans[q]===Q[q].a;
+const order=q=>S.ord[q]||(S.ord[q]=mix(Q[q].o.keys()));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const beep=(...f)=>{if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f.forEach((h,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;o.frequency.value=h;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.22)})}catch(e){}};
+const pool=()=>Q.map((q,i)=>i).filter(i=>S.chs.includes(Q[i].c));
+const count=()=>{const m=pool().length;return S.num&&S.num<m?S.num:m};
+
+function begin(list){Object.assign(S,{on:'exam',list,i:0,ans:{},ord:{},left:{},run:0,max:0});draw('new');up()}
+function draw(fx=''){
+  const ex=S.on==='exam';
+  $('snd').setAttribute('aria-pressed',S.snd);$('snd').textContent=S.snd?'الصوت مفعّل':'الصوت مغلق';
+  $('setup').hidden=S.on!=='setup';$('hud').hidden=!ex;$('main').hidden=S.on==='setup';$('map').hidden=!ex;
+  if(S.on==='setup')setup();else if(ex)ask(fx);else result(fx);
+  save();
+}
+function setup(){
+  $('chs').innerHTML=CH.map((c,i)=>`<button type="button" data-c="${i+1}" aria-pressed="${S.chs.includes(i+1)}"><b>${i+1}</b><span>${esc(c)}</span></button>`).join('');
+  const m=pool().length,n=count();
+  $('num').innerHTML=[5,10,20,30].filter(x=>x<m).concat(m).map(x=>`<button type="button" data-n="${x}" aria-pressed="${x===n}">${x===m?'الكل ('+m+')':x}</button>`).join('');
+  $('sec').innerHTML=[[0,'بدون وقت'],[30,'30 ثانية'],[60,'دقيقة'],[90,'دقيقة ونصف']].map(([v,t])=>`<button type="button" data-s="${v}" aria-pressed="${v===S.sec}">${t}</button>`).join('');
+}
+function clock(){
+  const q=id(),r=Math.max(0,(q in S.left?S.left[q]:S.sec));
+  $('clock').hidden=!S.sec;$('tick').textContent=Math.ceil(r);$('arc').style.strokeDashoffset=S.sec?100-r/S.sec*100:0;
+  $('clock').className=!did(q)&&r<=10?'low':'';
+}
+function ask(fx){
+  const L=S.list,q=id(),x=Q[q],d=did(q),t=S.ans[q]===-1,all=L.every(did);
+  $('pos').textContent=`${S.i+1} من ${L.length}`;$('good').textContent=L.filter(right).length;$('run').textContent=S.run;$('pb').style.width=L.filter(did).length/L.length*100+'%';
+  $('view').className='ex '+fx;
+  $('view').innerHTML=`<p class="meta">الفصل ${x.c}</p><h2 class="en" id="qt" tabindex="-1">${esc(x.q)}</h2>`+
+  order(q).map((o,k)=>{const ok=d&&o===x.a,no=d&&o===S.ans[q]&&!ok;
+    return `<button type="button" class="opt ${ok?'ok':no?'no':''}" data-o="${o}" ${d?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(x.o[o])}${ok?'<small>الإجابة الصحيحة</small>':no?'<small>إجابتك</small>':''}</span></button>`}).join('')+
+  `<div aria-live="polite" id="why">${d?`<div class="why"><strong>${right(q)?(S.run>=3&&fx==='just'?`إجابة صحيحة، ${S.run} متتالية`:'إجابة صحيحة'):t?'انتهى الوقت':'إجابة خاطئة'}</strong><p>${rich(x.w)}</p><p class="en key">${esc(x.s)}</p></div>`:''}</div>
+  <div class="nav"><button type="button" class="go" id="next">${all?'عرض النتيجة':!d?'تخطَّ السؤال':'السؤال التالي'}</button><button type="button" id="prev" ${S.i?'':'disabled'}>السابق</button><button type="button" class="end" id="end">إنهاء الامتحان</button></div>`;
+  $('map').innerHTML=L.map((q,k)=>`<button type="button" data-k="${k}" class="${did(q)?(right(q)?'ok':'no'):''}" ${k===S.i?'aria-current="true"':''} aria-label="سؤال ${k+1}${did(q)?(right(q)?' صحيح':' خطأ'):''}">${k+1}</button>`).join('');
+  clock();
+}
+function result(fx){
+  const L=S.list,g=L.filter(right).length,p=Math.round(g/L.length*100),un=L.filter(q=>!did(q)).length,miss=L.filter(q=>!right(q)),cs=[...new Set(L.map(q=>Q[q].c))].sort();
+  $('view').className=fx;
+  $('view').innerHTML=`<div class="score"><b><bdi dir="ltr">${p}%</bdi></b><div><h2 id="qt" tabindex="-1">${p>=85?'ممتاز':p>=75?'جيد جدًا':p>=65?'جيد':p>=50?'مقبول':'محتاج مراجعة'}</h2><p>${g} صحيحة من ${L.length}${un?`، و${un} بدون إجابة`:''}. أطول سلسلة صحيحة: ${S.max}</p></div></div>
+  <div class="nav">${un?'<button type="button" class="go" id="back">أكمل الامتحان</button>':''}${miss.length&&!un?`<button type="button" class="go" id="retry">امتحان في أخطائي (${miss.length})</button>`:''}<button type="button" id="fresh" class="${miss.length?'':'go'}">امتحان جديد</button></div>
+  <h3>نتيجتك في كل فصل</h3>`+
+  cs.map(c=>{const x=L.filter(q=>Q[q].c===c),r=x.filter(right).length;return `<div class="row"><span class="en">${c}. ${esc(CH[c-1])}</span><bdi dir="ltr">${r} / ${x.length}</bdi><div><i style="width:${r/x.length*100}%"></i></div></div>`}).join('')+
+  (miss.some(did)?'<h3>راجع أخطاءك</h3>'+miss.filter(did).map(q=>`<div class="miss"><p class="q en">${esc(Q[q].q)}</p><p class="y">${S.ans[q]<0?'انتهى الوقت قبل الإجابة':`إجابتك: <bdi dir="ltr">${esc(Q[q].o[S.ans[q]])}</bdi>`}</p><p class="r">الصحيحة: <bdi dir="ltr">${esc(Q[q].o[Q[q].a])}</bdi></p><p>${rich(Q[q].w)}</p></div>`).join(''):'');
+  if(fx&&p>=75&&!un){const c=['#ff7a1a','#4fb3e8','#0b6b3a','#10223a'];for(let i=0;i<40;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*98}%;background:${c[i%4]};animation-delay:${Math.random()*.8}s`;b.onanimationend=()=>b.remove();document.body.append(b)}setTimeout(()=>document.querySelectorAll('.bit').forEach(b=>b.remove()),4500)}
+}
+function up(){const t=$('main');if(t.getBoundingClientRect().top<0)scrollTo(0,0);if($('qt'))$('qt').focus({preventScroll:true})}
+function pick(o){const q=id();if(S.on!=='exam'||did(q))return;
+  S.ans[q]=o;S.run=right(q)?S.run+1:0;S.max=Math.max(S.max,S.run);
+  right(q)?beep(660,880):beep(260,190);draw('just');$('next').focus({preventScroll:true});seeWhy()}
+function seeWhy(){const w=$('why').getBoundingClientRect(),n=$('next').parentNode.getBoundingClientRect(),o=w.bottom+12-(getComputedStyle($('next').parentNode).position==='sticky'?innerHeight-n.height:innerHeight);if(o>0)scrollBy({top:Math.min(o,Math.max(0,w.top-90)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function go(k){S.i=k;draw('new');up()}
+function finish(){S.on='end';beep(520,660,780);draw('new');up();scrollTo(0,0)}
+function next(){const L=S.list;if(L.every(did))return finish();
+  for(let k=1;k<=L.length;k++){const j=(S.i+k)%L.length;if(!did(L[j]))return go(j)}}
+
+$('chs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;
+  if(S.chs.length===8)S.chs=[c];else if(S.chs.includes(c))S.chs=S.chs.filter(x=>x!==c);else S.chs.push(c);
+  if(!S.chs.length)S.chs=[1,2,3,4,5,6,7,8];draw();$('chs').children[c-1].focus()};
+$('num').onclick=e=>{const b=e.target.closest('button');if(b){const n=+b.dataset.n;S.num=n===pool().length?0:n;draw();$('num').querySelector('[aria-pressed=true]').focus()}};
+$('sec').onclick=e=>{const b=e.target.closest('button');if(b){S.sec=+b.dataset.s;draw();$('sec').querySelector('[aria-pressed=true]').focus()}};
+$('begin').onclick=()=>{beep(520);begin(mix(pool()).slice(0,count()))};
+$('snd').onclick=()=>{S.snd=!S.snd;$('snd').setAttribute('aria-pressed',S.snd);$('snd').textContent=S.snd?'الصوت مفعّل':'الصوت مغلق';beep(660);save()};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o)return pick(+b.dataset.o);
+  const f=({next,prev:()=>go(S.i-1),end:finish,back:()=>{S.on='exam';next()},retry:()=>begin(mix(S.list.filter(q=>!right(q)))),fresh:()=>{S.on='setup';draw();scrollTo(0,0);$('begin').focus({preventScroll:true})}})[b.id];if(f)f()};
+addEventListener('keydown',e=>{if(S.on!=='exam'||e.ctrlKey||e.metaKey||e.altKey)return;const k=+e.key-1,o=order(id());if(k>=0&&k<o.length)pick(o[k])});
+setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-last)/1000);last=n;
+  if(S.on!=='exam'||!S.sec||did(id())||document.hidden)return;
+  const q=id(),a=(q in S.left?S.left[q]:S.sec),b=a-dt;S.left[q]=b;
+  if(b<=0)return pick(-1);
+  if(Math.ceil(b)<Math.ceil(a)){if(b<=5)beep(440);save()}
+  clock()},200);
+// earlier versions of this page saved answers without a session: reopen them as an untimed exam
+const old=d=>{const m=o=>d.v===3?o||{}:Object.fromEntries(Object.entries(o||{}).filter(([k])=>k%8<5).map(([k,v])=>[(k>>3)*5+k%8,v]));
+  const ans=m(d.ans);return Object.keys(ans).length?{on:'exam',sec:0,list:Q.map((q,i)=>i),i:0,ans,ord:m(d.ord)}:{}};
+const start=d=>{try{d=d&&d.ans?d:JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}if(d&&d.ans)S={...S,...(d.v===4?d:old(d))};draw()};
+start();
+}
+</script></body></html>
