@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>الإحصاء بالعربي: كل أسئلة الصح والغلط</title>
+<meta name="description" content="100 سؤال صح أو غلط بالعربي مع الإجابة والشرح فورًا">
+<meta property="og:title" content="الإحصاء بالعربي: كل أسئلة الصح والغلط">
+<meta property="og:description" content="100 سؤال صح أو غلط بالعربي مع الإجابة والشرح فورًا">
+<meta name="theme-color" content="#4fb3e8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#10223a;--soft:#4a5b70;--line:#c9d6e2;--sky:#4fb3e8;--skyink:#10223a;--org:#ff7a1a;--ok:#0b6b3a;--okbg:#dcf5e6;--no:#a81e1e;--nobg:#fde4e1;--tint:#e3f3fc;--dot:#cae8f8;--track:#3f92bf;--glass:#80c8ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1726;--ink:#eaf3fa;--soft:#a9bccf;--line:#2c4058;--sky:#14507a;--skyink:#fff;--org:#ff7a1a;--ok:#7fe0a8;--okbg:#103a29;--no:#ffaaa3;--nobg:#451c20;--tint:#0d2236;--dot:#0e2839;--track:#4f7c9b;--glass:#11405f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1726;--ink:#eaf3fa;--soft:#a9bccf;--line:#2c4058;--sky:#14507a;--skyink:#fff;--org:#ff7a1a;--ok:#7fe0a8;--okbg:#103a29;--no:#ffaaa3;--nobg:#451c20;--tint:#0d2236;--dot:#0e2839;--track:#4f7c9b;--glass:#11405f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;min-height:44px;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+[hidden]{display:none!important}.en{direction:ltr;text-align:left}
+html{overflow-x:hidden}.go{background:var(--org)!important;border:0!important;color:#10223a!important;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sky);color:var(--skyink);padding-block:22px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.2;font-weight:600;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{background:none;border:2px solid currentColor;padding:0 14px;font-size:14px;flex:none}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{padding:0;font-weight:500;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.pick button,.seg button{background:var(--glass);border:2px solid transparent;padding:8px 14px}
+.pick button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;direction:ltr;text-align:left;font-size:15px;line-height:1.35}
+.pick b{font-size:22px;font-weight:600}
+[aria-pressed=true]{background:var(--bg)!important;color:var(--ink);border-color:var(--org)!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 90px}
+#begin{width:100%;font-size:19px;min-height:56px;margin-top:24px}
+#hud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:14px}
+.stat{display:flex;flex-wrap:wrap;gap:2px 24px}.stat b{font-size:22px;font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--track);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--org);transition:width .3s}
+#clock{position:relative;width:76px;height:76px}#clock svg{width:100%;height:100%;transform:rotate(-90deg)}#clock circle{fill:var(--bg);stroke:var(--track);stroke-width:7}#clock circle+circle{fill:none;stroke:var(--org)}
+#clock b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:600;color:var(--ink)}#clock.low b{color:var(--no);animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+</style>
+<header class="band"><div class="in">
+<div class="top"><h1>الإحصاء بالعربي: كل أسئلة الصح والغلط</h1><button type="button" id="snd" aria-pressed="false">الصوت</button></div>
+<div id="setup">
+<fieldset hidden><legend>نوع الأسئلة</legend><div class="seg" id="typ"></div></fieldset>
+<fieldset><legend>اختر الموضوعات</legend><div class="pick" id="chs"></div></fieldset>
+<fieldset><legend>عدد الأسئلة</legend><div class="seg" id="num"></div></fieldset>
+<fieldset><legend>الوقت لكل سؤال</legend><div class="seg" id="sec"></div></fieldset>
+<button type="button" class="go" id="begin">ابدأ الامتحان</button></div>
+<div id="hud" hidden><div><div class="stat"><span>سؤال <b id="pos"></b></span><span>صحيحة <b id="good"></b></span><span>متتالية <b id="run"></b></span></div><div class="bar"><i id="pb"></i></div></div>
+<div id="clock" role="timer" aria-label="الوقت المتبقي"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34"/><circle id="arc" cx="38" cy="38" r="34" pathLength="100" stroke-dasharray="100"/></svg><b id="tick"></b></div></div>
+</div></header>
+<style>
+main{padding-block:26px 36px}
+.meta{color:var(--soft);font-size:14px;margin:0}
+h2{font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:500;margin:8px 0 20px}h2:focus{outline:0}
+.new{animation:enter .28s ease-out}@keyframes enter{from{opacity:0;transform:translateX(-28px)}}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;width:100%;padding:13px 14px;margin-bottom:10px;background:none;border:1.5px solid var(--line);direction:ltr;text-align:left;line-height:1.5;transition:transform .12s,border-color .12s}
+.opt>b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--dot);font-weight:500}
+.opt>span{padding-top:4px}.opt:not(:disabled):active{transform:scale(.985)}.opt:disabled{cursor:default;color:var(--ink)}
+.opt small{display:block;font-size:14px;font-weight:600;direction:rtl;text-align:left}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok small{color:var(--ok)}.opt.ok>b{background:var(--ok);color:var(--bg)}
+.opt.no{background:var(--nobg);border-color:var(--no)}.opt.no small{color:var(--no)}.opt.no>b{background:var(--no);color:var(--bg)}
+.just .ok{animation:pop .4s}.just .no{animation:shake .4s}.just .why{animation:rise .35s}
+@keyframes pop{40%{transform:scale(1.025)}}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.why{padding:14px 16px;border-radius:8px;background:var(--tint);margin-top:6px}.why p{margin:2px 0 0}.why .key{margin-top:10px;line-height:1.55}.why .key{white-space:pre-line}.case{white-space:pre-line;background:var(--tint);border-radius:8px;padding:12px 14px;margin:0 0 16px;line-height:1.55}h2.en,.case.en,.why .en,.miss .en,.row .en,.pick button,.opt,.opt small{direction:rtl;text-align:right}.why strong{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.nav button{padding:0 20px;border:1.5px solid var(--line);background:none}.nav button:disabled{opacity:.4;cursor:default}.nav .go{flex:0 1 220px}.nav .end{margin-inline-start:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.map button{border:1.5px solid var(--line);background:none;padding:0;font-size:14px}.map .ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.map .no{background:var(--nobg);color:var(--no);border-color:var(--no);text-decoration:line-through}.map [aria-current]{box-shadow:0 0 0 3px var(--org)}
+.score{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.score>b{font-size:clamp(64px,13vw,120px);line-height:1;font-weight:600;color:var(--ink)}.score h2{font-size:clamp(24px,3.4vw,34px);font-weight:600;margin:0}.score p{margin:4px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;margin-top:14px}.row .en{font-size:15px}.row div{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.row i{display:block;height:100%;background:var(--sky)}
+h3{font-size:22px;font-weight:600;margin:36px 0 4px}.miss{padding-block:16px;border-bottom:1px solid var(--line)}.miss p{margin:0 0 6px}.miss .q{font-weight:500}.miss .y{color:var(--no)}.miss .r{color:var(--ok)}
+.bit{position:fixed;top:-20px;width:10px;height:16px;opacity:0;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{0%{opacity:1}100%{opacity:.6;transform:translateY(105vh) rotate(720deg)}}
+footer{color:var(--soft);font-size:14px;padding-block:0 32px}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--org);transform:translateX(4px)}}
+@media(max-width:600px){header{padding-block:14px}h1{font-size:22px}main{padding-block:18px 28px}fieldset{margin-top:14px}.pick{gap:6px}.pick button{padding:6px 12px;font-size:14px}#begin{position:sticky;bottom:12px;margin-top:16px;box-shadow:0 4px 14px rgba(16,34,58,.35)}
+#hud{margin-top:8px}#clock{width:58px;height:58px}#clock b{font-size:19px}.stat{gap:0 14px;font-size:14px}.stat b{font-size:18px}h2{margin-bottom:14px}
+.ex .nav{position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);flex-wrap:nowrap;gap:8px}.ex .nav button{padding:0 10px;font-size:15px}.ex .nav .go{flex:1 1 auto}}
+</style>
+<main class="band" id="main" hidden><div class="in"><section id="view"></section><nav id="map" class="map" aria-label="كل الأسئلة"></nav></div></main>
+<footer class="band"><div class="in" style="padding-top:20px">الأسئلة مترجمة من ملف Final test bank لمادة الإحصاء، والإجابات الصحيحة منه. الترجمة والشرح مُعدّان بمساعدة الذكاء الاصطناعي.</div></footer>
+<script id="data" type="application/json">{
+"ch": [
+"الارتباط والانحدار",
+"جدول الاقتران ومعامل فاي",
+"المجتمع والعينة والمتغيرات والبيانات",
+"التوزيعات التكرارية والرسوم البيانية"
+],
+"q": [
+{
+"c": 1,
+"t": "t",
+"q": "الميل (Slope) يقيس التغير في X عند تغير Y بوحدة واحدة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الميل يقيس التغير في Y عند تغير X بوحدة واحدة.",
+"s": ""
+},
+{
+"c": 1,
+"t": "t",
+"q": "الميل (Slope) يقيس التغير في Y عند تغير X بوحدة واحدة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الميل يقيس التغير في Y عند تغير X بوحدة واحدة.",
+"s": ""
+},
+{
+"c": 1,
+"t": "t",
+"q": "الجزء المقطوع (Intercept, b0) يقيس التغير في X عند تغير Y بوحدة واحدة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الجزء المقطوع هو القيمة المتوقعة لـ Y عندما `x = 0`",
+"s": ""
+},
+{
+"c": 1,
+"t": "t",
+"q": "الميل (Slope) هو القيمة المتوقعة لـ X عندما `Y = 0`",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الميل يقيس التغير في Y عند تغير X بوحدة واحدة.",
+"s": ""
+},
+{
+"c": 1,
+"t": "t",
+"q": "الجزء المقطوع (Intercept) هو القيمة المتوقعة لـ Y عندما `X = 0`",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الجزء المقطوع هو القيمة المتوقعة لـ Y عندما `x = 0`",
+"s": ""
+},
+{
+"c": 1,
+"t": "t",
+"q": "الميل (Slope) هو القيمة المتوقعة لـ Y عندما `X = 0`",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "هذا تعريف الجزء المقطوع وليس الميل.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع (Population) هو كل الطلاب الذين التحقوا بالكلية العام الماضي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الدراسة عن الطلاب المتخرجين العام الماضي، فهم المجتمع وليس كل من التحق بالكلية.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المعدل التراكمي لطالب تخرج في الكلية العام الماضي هو متغير (Variable).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المعدل التراكمي للطالب خاصية تتغير من طالب لآخر، فهو متغير.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "معدلات الطلاب 2.3 و 1.5 و 3.1 و 1.7 وغيرها هي البيانات (Data).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "القيم المسجّلة نفسها هي البيانات.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع (Population) هو كل الطلاب الذين تخرجوا في الكلية العام الماضي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الدراسة عن الطلاب المتخرجين العام الماضي، فهم المجتمع وليس كل من التحق بالكلية.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة (Sample) هي مجموعة من الطلاب الذين تخرجوا في الكلية العام الماضي، مختارة عشوائيًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "العينة مجموعة تُختار عشوائيًا من مجتمع الخريجين.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المعدل التراكمي لطالب تخرج في الكلية العام الماضي هو بيانات (Data).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "المعدل التراكمي كخاصية هو المتغير، والبيانات هي قيمه المسجّلة.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "معدلات الطلاب 2.3 و 1.5 و 3.1 و 1.7 وغيرها هي المتغير (Variable).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "القيم المسجّلة هي البيانات، والمتغير هو المعدل التراكمي نفسه.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المعدل التراكمي للطالبة روان التي تخرجت في الكلية العام الماضي هو متغير (Variable).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "معدل طالبة واحدة محددة قيمة ثابتة، فهو بيان وليس متغيرًا.",
+"s": "",
+"p": "أُجريت دراسة في كلية محلية لتحليل متوسط المعدلات التراكمية للطلاب الذين تخرجوا العام الماضي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع هو كل السيارات التي بها دمى في المقعد الأمامي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المجتمع هنا كل السيارات التي بها دمى في المقعد الأمامي.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة هي الـ 75 سيارة المختارة بعينة عشوائية بسيطة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الـ 75 سيارة المختارة عشوائيًا هي العينة.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المتغير X هو عدد الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت أشخاصًا حقيقيين.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "X يمثل الخاصية المدروسة: عدد الدمى التي كانت ستصاب في الرأس.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "البيانات هي: نعم، حدثت إصابة في الرأس، أو لا، لم تحدث.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "كل سيارة تسجَّل لها قيمة: نعم أو لا، وهذه هي البيانات.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة هي كل السيارات التي بها دمى في المقعد الأمامي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "كل السيارات هي المجتمع، أما العينة فهي 75 سيارة.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع هو الـ 75 سيارة المختارة بعينة عشوائية بسيطة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الـ 75 سيارة هي العينة وليست المجتمع.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "البيانات X هي عدد الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت أشخاصًا حقيقيين.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "X هو المتغير، والبيانات هي إجابات نعم أو لا.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المتغير هو: نعم، حدثت إصابة في الرأس، أو لا، لم تحدث.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "نعم أو لا هي البيانات، أما المتغير فهو X.",
+"s": "",
+"p": "صُدمت سيارات بها دمى في المقاعد الأمامية بحائط بسرعة 35 كم في الساعة. نريد معرفة نسبة الدمى في مقعد السائق التي كانت ستصاب في الرأس لو كانت سائقين حقيقيين. نبدأ بعينة عشوائية بسيطة من 75 سيارة."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع هو كل الأطباء المدرجين في الدليل المهني.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "السحب تم من الدليل المهني، فالمجتمع هو كل الأطباء المدرجين فيه.",
+"s": "",
+"p": "تريد شركة تأمين تحديد نسبة الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر. تختار الشركة 500 طبيب عشوائيًا من دليل مهني، وتحدد عدد المتورطين منهم في قضية إهمال طبي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة هي الـ 500 طبيب المختارون عشوائيًا من الدليل المهني.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الـ 500 طبيب المختارون عشوائيًا هم العينة.",
+"s": "",
+"p": "تريد شركة تأمين تحديد نسبة الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر. تختار الشركة 500 طبيب عشوائيًا من دليل مهني، وتحدد عدد المتورطين منهم في قضية إهمال طبي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المتغير X هو عدد الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "X يمثل الخاصية المدروسة: عدد الأطباء المتورطين في قضايا.",
+"s": "",
+"p": "تريد شركة تأمين تحديد نسبة الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر. تختار الشركة 500 طبيب عشوائيًا من دليل مهني، وتحدد عدد المتورطين منهم في قضية إهمال طبي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "البيانات هي: نعم، تورط في قضية إهمال طبي واحدة أو أكثر، أو لا، لم يتورط.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "القيم المسجّلة لكل طبيب (نعم أو لا) هي البيانات.",
+"s": "",
+"p": "تريد شركة تأمين تحديد نسبة الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر. تختار الشركة 500 طبيب عشوائيًا من دليل مهني، وتحدد عدد المتورطين منهم في قضية إهمال طبي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة هي كل الأطباء المدرجين في الدليل المهني.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "كل أطباء الدليل هم المجتمع، والعينة 500 طبيب فقط.",
+"s": "",
+"p": "تريد شركة تأمين تحديد نسبة الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر. تختار الشركة 500 طبيب عشوائيًا من دليل مهني، وتحدد عدد المتورطين منهم في قضية إهمال طبي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع هو الـ 500 طبيب المختارون عشوائيًا من الدليل المهني.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الـ 500 طبيب هم العينة وليسوا المجتمع.",
+"s": "",
+"p": "تريد شركة تأمين تحديد نسبة الأطباء الذين تورطوا في قضية إهمال طبي واحدة أو أكثر. تختار الشركة 500 طبيب عشوائيًا من دليل مهني، وتحدد عدد المتورطين منهم في قضية إهمال طبي."
+},
+{
+"c": 3,
+"t": "t",
+"q": "البيانات (Data) هي الحقائق والأرقام التي تُجمع وتُحلل وتُلخص لعرضها وتفسيرها.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "البيانات هي القيم والحقائق المسجّلة للمتغير.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "العناصر أو الوحدات (Elements) هي الكيانات التي تُجمع عنها البيانات.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "العناصر هي الوحدات التي نجمع عنها البيانات.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المتغير (Variable) هو خاصية محل اهتمام في العناصر.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المتغير هو الخاصية التي ندرسها في كل عنصر.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "القياسات التي تُجمع عن كل متغير لكل عنصر في الدراسة تكوّن البيانات.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "البيانات تتكوّن من قياس كل متغير لكل عنصر.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "مجموعة القياسات الخاصة بعنصر معين تسمى مشاهدة (Observation).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "مجموعة القياسات الخاصة بعنصر واحد اسمها مشاهدة (Observation).",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "إذا كانت بيانات المتغير تسميات أو أسماء تحدد صفة للعنصر، فمقياسه اسمي (Nominal).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المقياس الاسمي (Nominal) مجرد أسماء بلا ترتيب.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "يسمى المقياس ترتيبيًا (Ordinal) إذا كانت للبيانات خصائص البيانات الاسمية وكان لترتيبها أو رتبتها معنى.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المقياس الترتيبي (Ordinal) له ترتيب أو رتبة ذات معنى.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "يكون المقياس فتريًا كميًا (Interval) إذا كانت للبيانات خصائص البيانات الترتيبية وكان الفرق بين القيم يُعبَّر عنه بوحدة قياس ثابتة، وتكون رقمية دائمًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المقياس الكمي (Interval) رقمي، والفروق بين قيمه لها معنى.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع (Population) هو مجموعة كل العناصر محل الاهتمام في دراسة معينة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المجتمع هو كل العناصر محل الدراسة.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة (Sample) جزء من المجتمع.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "العينة جزء من المجتمع.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "إجراء مسح لجمع بيانات المجتمع بالكامل يسمى تعدادًا (Census).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "حصر بيانات المجتمع كله اسمه التعداد (Census).",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التوزيع التكراري (Frequency distribution) هو ملخص جدولي يوضح عدد (تكرار) العناصر في كل فئة من عدة فئات غير متداخلة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "التوزيع التكراري يعرض عدد العناصر في كل فئة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التكرار النسبي (Relative frequency) للفئة هو كسر أو نسبة العناصر التي تنتمي إليها.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "التكرار النسبي = تكرار الفئة ÷ إجمالي العناصر.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التكرار المئوي (Percentage frequency) للفئة هو التكرار النسبي مضروبًا في 100.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "التكرار المئوي = التكرار النسبي × 100.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "توزيع التكرار النسبي هو ملخص جدولي يوضح التكرار النسبي لكل فئة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "توزيع التكرار النسبي يعرض التكرار النسبي لكل فئة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "توزيع التكرار المئوي يلخص التكرار المئوي لكل فئة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "توزيع التكرار المئوي يعرض النسبة المئوية لكل فئة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) تمثيل بالرسم لتوزيع التكرار أو التكرار النسبي أو التكرار المئوي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الأعمدة البيانية تمثل التكرار أو التكرار النسبي أو المئوي بالرسم.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الدائرة البيانية (Pie chart) طريقة لعرض توزيعات التكرار النسبي والتكرار المئوي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الدائرة البيانية تعرض النسب من الإجمالي.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "فرع الإحصاء المختص بتلخيص البيانات ووصفها يسمى الإحصاء الوصفي (Descriptive statistics).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الإحصاء الوصفي يلخّص البيانات ويصفها.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "فرع الإحصاء المختص باستخدام بيانات العينة للاستدلال على المجتمع يسمى الإحصاء الاستدلالي (Inferential statistics).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الإحصاء الاستدلالي يستخدم العينة للاستدلال على المجتمع.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع (Population) هو كل الأفراد أو الأشياء أو القياسات التي ندرس خصائصها.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المجتمع هو كل العناصر محل الدراسة.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة (Sample) جزء من المجتمع محل الدراسة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "العينة جزء من المجتمع.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المتغير (Variable) هو خاصية محل اهتمام لكل شخص أو شيء في المجتمع.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المتغير هو الخاصية التي ندرسها في كل عنصر.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "الاسمي (Nominal): متغيرات وصفية تصنيفية ليس لها ترتيب أو تسلسل.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المقياس الاسمي (Nominal) مجرد أسماء بلا ترتيب.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "الترتيبي (Ordinal): متغيرات لها رتبة أو ترتيب.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المقياس الترتيبي (Ordinal) له ترتيب أو رتبة ذات معنى.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "الكمي (Quantitative): قيمه مرتبة كما في الترتيبي، وبالإضافة إلى ذلك يكون للفروق بين القيم معنى.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المقياس الكمي (Interval) رقمي، والفروق بين قيمه لها معنى.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "جدول التوزيع التكراري (Frequency distribution) يسجل الإجمالي لكل فئة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "التوزيع التكراري يعرض عدد العناصر في كل فئة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التكرار النسبي (Relative frequency) يعرض نسب القيم في كل فئة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "التكرار النسبي = تكرار الفئة ÷ إجمالي العناصر.",
+"s": ""
+},
+{
+"c": 2,
+"t": "t",
+"q": "جدول الاقتران (Contingency table أو Crosstab) نوع خاص من جداول التوزيع التكراري يعرض متغيرين معًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "جدول الاقتران يعرض متغيرين معًا في نفس الجدول.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المتغير (Variable) هو الحقائق والأرقام التي تُجمع وتُحلل وتُلخص لعرضها وتفسيرها.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "البيانات هي القيم والحقائق المسجّلة للمتغير. المتغير هو الخاصية التي ندرسها في كل عنصر.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "البيانات (Data) هي خاصية محل اهتمام في العناصر.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "المتغير هو الخاصية التي ندرسها في كل عنصر. البيانات هي القيم والحقائق المسجّلة للمتغير.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المعلومات التي تُجمع عن كل متغير لكل عنصر في الدراسة تكوّن البيانات.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "البيانات هي القيم والحقائق المسجّلة للمتغير.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "مجموعة القياسات الخاصة بعنصر معين تسمى قياسات (Measurements).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "مجموعة القياسات الخاصة بعنصر واحد اسمها مشاهدة (Observation).",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "إذا كانت بيانات المتغير تسميات أو أسماء تحدد صفة للعنصر، فمقياسه ترتيبي (Ordinal).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الأسماء والتسميات بلا ترتيب تعني مقياسًا اسميًا (Nominal).",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "يسمى المقياس اسميًا (Nominal) إذا كانت للبيانات خصائص البيانات الاسمية وكان لترتيبها أو رتبتها معنى.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "وجود ترتيب ذي معنى يعني مقياسًا ترتيبيًا (Ordinal).",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "يكون المقياس وصفيًا (Qualitative) إذا كانت للبيانات خصائص البيانات الترتيبية وكان الفرق بين القيم يُعبَّر عنه بوحدة قياس ثابتة، وتكون رقمية دائمًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "وحدة قياس ثابتة وقيم رقمية تعني مقياسًا كميًا (Quantitative).",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة (Sample) هي مجموعة كل العناصر محل الاهتمام في دراسة معينة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "كل العناصر محل الدراسة هي المجتمع وليست العينة.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع (Population) جزء من العينة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "العكس صحيح: العينة جزء من المجتمع.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "إجراء مسح لجمع بيانات المجتمع بالكامل يسمى أسلوبًا (Technique).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "حصر بيانات المجتمع كله اسمه التعداد (Census).",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "توزيع التكرار النسبي هو ملخص جدولي يوضح عدد (تكرار) العناصر في كل فئة من عدة فئات غير متداخلة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "عرض عدد العناصر هو التوزيع التكراري، وليس النسبي.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التكرار (Frequency) للفئة هو كسر أو نسبة العناصر التي تنتمي إليها.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الكسر أو النسبة هو التكرار النسبي، وليس التكرار.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التكرار (Frequency) للفئة هو التكرار النسبي مضروبًا في 100.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "التكرار المئوي = التكرار النسبي × 100.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "توزيع التكرار المئوي هو ملخص جدولي يوضح التكرار النسبي لكل فئة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "توزيع التكرار النسبي يعرض التكرار النسبي لكل فئة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "التوزيع التكراري يلخص التكرار المئوي لكل فئة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "توزيع التكرار المئوي يعرض النسبة المئوية لكل فئة.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "فرع الإحصاء المختص بتلخيص البيانات ووصفها يسمى الإحصاء الاستدلالي (Inferential statistics).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الإحصاء الوصفي يلخّص البيانات ويصفها.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "فرع الإحصاء المختص باستخدام بيانات العينة للاستدلال على المجتمع يسمى الإحصاء الوصفي (Descriptive statistics).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الإحصاء الاستدلالي يستخدم العينة للاستدلال على المجتمع.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "العينة (Sample) هي كل الأفراد أو الأشياء أو القياسات التي ندرس خصائصها.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "المجتمع هو كل العناصر محل الدراسة.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "المجتمع (Population) جزء من العينة محل الدراسة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "العكس صحيح: العينة جزء من المجتمع.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "البيانات (Data) هي خاصية محل اهتمام لكل شخص أو شيء في المجتمع.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "المتغير هو الخاصية التي ندرسها في كل عنصر.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "الترتيبي (Ordinal): متغيرات وصفية ليس لها ترتيب أو تسلسل.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "المقياس الترتيبي (Ordinal) له ترتيب أو رتبة ذات معنى. الاسمي هو الذي بلا ترتيب.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "الاسمي (Nominal): متغيرات تصنيفية لها رتبة أو ترتيب.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "المقياس الاسمي (Nominal) مجرد أسماء بلا ترتيب. الترتيبي هو الذي له رتبة.",
+"s": ""
+},
+{
+"c": 3,
+"t": "t",
+"q": "الوصفي (Qualitative): قيمه مرتبة كما في الترتيبي، وبالإضافة إلى ذلك يكون للفروق بين القيم معنى.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "القيم المرتبة ذات الفروق المفهومة كمية (Quantitative) وليست وصفية.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الدائرة البيانية (Pie chart) رسم يوضح توزيع التكرار النسبي لمتغير اسمي (Nominal).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "كل قطاع في الدائرة يمثل التكرار النسبي لفئة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "من عيوب الدائرة البيانية (Pie chart) صعوبة رؤية الفروق الصغيرة بين التكرارات.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الفروق الصغيرة بين القطاعات يصعب تمييزها بالعين.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) رسم يوضح توزيع التكرار أو التكرار النسبي لمتغير وصفي (اسمي أو ترتيبي).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الأعمدة البيانية (Bar chart) للمتغيرات الوصفية.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) رسم يوضح التوزيع التكراري لبيانات مجمّعة في فئات (Interval classes).",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الأعمدة البيانية (Bar chart) للمتغيرات الوصفية. الفئات المجمّعة يناسبها المدرج التكراري.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) لا توجد بين أعمدتها مسافات أبدًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "بين أعمدة الـ Bar chart مسافات، بعكس المدرج التكراري.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) يجب أن تُرتب فيها التكرارات من الأصغر إلى الأكبر.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "فئات الـ Bar chart يمكن عرضها بأي ترتيب.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "في الأعمدة البيانية (Bar chart) توجد مسافات بين الأعمدة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "بين أعمدة الـ Bar chart مسافات، بعكس المدرج التكراري.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) تعرض التكرارات بأي ترتيب.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "فئات الـ Bar chart يمكن عرضها بأي ترتيب.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) يعرض التكرارات بأي ترتيب.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "فئات المدرج التكراري رقمية، فتُعرض مرتبة من الأصغر للأكبر.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) اختيار جيد عندما تريد مقارنة تكرارات القيم المختلفة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "مقارنة أطوال الأعمدة سهلة بالعين.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "الأعمدة البيانية (Bar chart) رسم يوضح توزيع التكرار أو التكرار النسبي لمتغير كمي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 1,
+"w": "الأعمدة البيانية (Bar chart) للمتغيرات الوصفية. المتغير الكمي يناسبه المدرج التكراري.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) رسم يوضح توزيع التكرار أو التكرار النسبي لمتغير كمي.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المدرج التكراري (Histogram) للبيانات الكمية المجمّعة في فئات.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) رسم يوضح توزيع التكرار أو التكرار النسبي لبيانات مجمّعة في فئات، بالترتيب من الأصغر إلى الأكبر فقط.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المدرج التكراري (Histogram) للبيانات الكمية المجمّعة في فئات. وتُعرض الفئات مرتبة من الأصغر للأكبر.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) رسم يوضح توزيع التكرار أو التكرار النسبي لتكرارات مجمّعة.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "المدرج التكراري (Histogram) للبيانات الكمية المجمّعة في فئات.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) ملخص بصري فعّال يمكنك أن ترى فيه النزعة المركزية للمتغير.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "تظهر النزعة المركزية من مكان تجمّع الأعمدة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) ملخص بصري فعّال يمكنك أن ترى فيه تشتت المتغير.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "يظهر التشتت من مدى انتشار الأعمدة.",
+"s": ""
+},
+{
+"c": 4,
+"t": "t",
+"q": "المدرج التكراري (Histogram) ملخص بصري فعّال يمكنك أن تخمّن منه التوزيع الاحتمالي للمتغير.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "شكل المدرج يساعد على تخمين التوزيع الاحتمالي.",
+"s": ""
+},
+{
+"c": 2,
+"t": "t",
+"q": "هوامش جدول الاقتران (Contingency table)، على اليمين وفي الأسفل، تعطي الإجماليات والتوزيع التكراري لكل متغير.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الهوامش تعطي إجمالي كل صف وكل عمود.",
+"s": ""
+},
+{
+"c": 2,
+"t": "t",
+"q": "كل خلية في جدول الاقتران (Contingency table) تعطي عدد الحالات التي تجمع قيمتين معًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "كل خلية تعدّ الحالات التي تجمع قيمتين معًا.",
+"s": ""
+},
+{
+"c": 2,
+"t": "t",
+"q": "جدول الاقتران (Contingency table) يعرض توزيع التكرار أو التكرار النسبي لمتغيرين وصفيين معًا.",
+"o": [
+"صح",
+"غلط"
+],
+"a": 0,
+"w": "الجدول يعرض متغيرين وصفيين معًا.",
+"s": ""
+}
+]
+}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),Q=D.q,CH=D.ch,$=i=>document.getElementById(i),KEY='statexam-ar-tfall',NUMS=CH.map((c,i)=>c?i+1:0).filter(Boolean);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/`([^`]+)`/g,'<bdi dir="ltr">$1</bdi>');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ans: chosen option index, or -1 when time ran out. left: seconds remaining per question.
+let S={v:5,on:'setup',chs:NUMS.slice(),num:0,sec:30,typ:'a',snd:true,list:[],i:0,ans:{},ord:{},left:{},run:0,max:0};
+let ac=null,last=0;
+const id=()=>S.list[S.i],did=q=>q in S.ans,right=q=>S.ans[q]===Q[q].a;
+const order=q=>S.ord[q]||(S.ord[q]=Q[q].t==='t'?[0,1]:mix(Q[q].o.keys()));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const beep=(...f)=>{if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f.forEach((h,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.11;o.frequency.value=h;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.22)})}catch(e){}};
+const pool=()=>Q.map((q,i)=>i).filter(i=>S.chs.includes(Q[i].c)&&(S.typ==='a'||Q[i].t===S.typ));
+const count=()=>{const m=pool().length;return S.num&&S.num<m?S.num:m};
+
+function begin(list){Object.assign(S,{on:'exam',list,i:0,ans:{},ord:{},left:{},run:0,max:0});draw('new');up()}
+function draw(fx=''){
+  const ex=S.on==='exam';
+  $('snd').setAttribute('aria-pressed',S.snd);$('snd').textContent=S.snd?'الصوت مفعّل':'الصوت مغلق';
+  $('setup').hidden=S.on!=='setup';$('hud').hidden=!ex;$('main').hidden=S.on==='setup';$('map').hidden=!ex;
+  if(S.on==='setup')setup();else if(ex)ask(fx);else result(fx);
+  save();
+}
+function setup(){
+  $('typ').innerHTML=[['a','الكل'],['m','اختيار من متعدد'],['t','صح أو غلط']].map(([v,t])=>`<button type="button" data-t="${v}" aria-pressed="${v===S.typ}">${t}</button>`).join('');
+  $('chs').innerHTML=NUMS.map(n=>`<button type="button" data-c="${n}" aria-pressed="${S.chs.includes(n)}"><b>${n}</b><span>${esc(CH[n-1])}</span></button>`).join('');
+  const m=pool().length,n=count();
+  $('num').innerHTML=[10,20,30,50].filter(x=>x<m).concat(m).map(x=>`<button type="button" data-n="${x}" aria-pressed="${x===n}">${x===m?'الكل ('+m+')':x}</button>`).join('');
+  $('sec').innerHTML=[[0,'بدون وقت'],[30,'30 ثانية'],[60,'دقيقة'],[120,'دقيقتان']].map(([v,t])=>`<button type="button" data-s="${v}" aria-pressed="${v===S.sec}">${t}</button>`).join('');
+}
+function clock(){
+  const q=id(),r=Math.max(0,(q in S.left?S.left[q]:S.sec));
+  $('clock').hidden=!S.sec;$('tick').textContent=Math.ceil(r);$('arc').style.strokeDashoffset=S.sec?100-r/S.sec*100:0;
+  $('clock').className=!did(q)&&r<=10?'low':'';
+}
+function ask(fx){
+  const L=S.list,q=id(),x=Q[q],d=did(q),t=S.ans[q]===-1,all=L.every(did);
+  $('pos').textContent=`${S.i+1} من ${L.length}`;$('good').textContent=L.filter(right).length;$('run').textContent=S.run;$('pb').style.width=L.filter(did).length/L.length*100+'%';
+  $('view').className='ex '+fx;
+  $('view').innerHTML=`<p class="meta"><bdi dir="ltr">${esc(CH[x.c-1])}</bdi>، ${x.t==='t'?'صح أو غلط':'اختيار من متعدد'}</p><h2 class="en" id="qt" tabindex="-1">${rich(x.q)}</h2>${x.p?`<p class="case en">${rich(x.p)}</p>`:''}`+
+  order(q).map((o,k)=>{const ok=d&&o===x.a,no=d&&o===S.ans[q]&&!ok;
+    return `<button type="button" class="opt ${ok?'ok':no?'no':''}" data-o="${o}" ${d?'disabled':''}><b>${(x.t==='t'?'صغ':'أبجد')[k]}</b><span><bdi dir="ltr">${esc(x.o[o])}</bdi>${ok?'<small>الإجابة الصحيحة</small>':no?'<small>إجابتك</small>':''}</span></button>`}).join('')+
+  `<div aria-live="polite" id="why">${d?`<div class="why"><strong>${right(q)?(S.run>=3&&fx==='just'?`إجابة صحيحة، ${S.run} متتالية`:'إجابة صحيحة'):t?'انتهى الوقت':'إجابة خاطئة'}</strong><p>${rich(x.w)}</p>${x.s?`<p class="en key">${rich(x.s)}</p>`:''}</div>`:''}</div>
+  <div class="nav"><button type="button" class="go" id="next">${all?'عرض النتيجة':!d?'تخطَّ السؤال':'السؤال التالي'}</button><button type="button" id="prev" ${S.i?'':'disabled'}>السابق</button><button type="button" class="end" id="end">إنهاء الامتحان</button></div>`;
+  $('map').innerHTML=L.map((q,k)=>`<button type="button" data-k="${k}" class="${did(q)?(right(q)?'ok':'no'):''}" ${k===S.i?'aria-current="true"':''} aria-label="سؤال ${k+1}${did(q)?(right(q)?' صحيح':' خطأ'):''}">${k+1}</button>`).join('');
+  clock();
+}
+function result(fx){
+  const L=S.list,g=L.filter(right).length,p=Math.round(g/L.length*100),un=L.filter(q=>!did(q)).length,miss=L.filter(q=>!right(q)),cs=[...new Set(L.map(q=>Q[q].c))].sort();
+  $('view').className=fx;
+  $('view').innerHTML=`<div class="score"><b><bdi dir="ltr">${p}%</bdi></b><div><h2 id="qt" tabindex="-1">${p>=85?'ممتاز':p>=75?'جيد جدًا':p>=65?'جيد':p>=50?'مقبول':'محتاج مراجعة'}</h2><p>${g} صحيحة من ${L.length}${un?`، و${un} بدون إجابة`:''}. أطول سلسلة صحيحة: ${S.max}</p></div></div>
+  <div class="nav">${un?'<button type="button" class="go" id="back">أكمل الامتحان</button>':''}${miss.length&&!un?`<button type="button" class="go" id="retry">امتحان في أخطائي (${miss.length})</button>`:''}<button type="button" id="fresh" class="${miss.length?'':'go'}">امتحان جديد</button></div>
+  <h3>نتيجتك في كل موضوع</h3>`+
+  cs.map(c=>{const x=L.filter(q=>Q[q].c===c),r=x.filter(right).length;return `<div class="row"><span class="en">${c}. ${esc(CH[c-1])}</span><bdi dir="ltr">${r} / ${x.length}</bdi><div><i style="width:${r/x.length*100}%"></i></div></div>`}).join('')+
+  (miss.some(did)?'<h3>راجع أخطاءك</h3>'+miss.filter(did).map(q=>`<div class="miss"><p class="q en">${rich(Q[q].q)}</p>${Q[q].p?`<p class="en" style="white-space:pre-line">${rich(Q[q].p)}</p>`:''}<p class="y">${S.ans[q]<0?'انتهى الوقت قبل الإجابة':`إجابتك: <bdi dir="ltr">${esc(Q[q].o[S.ans[q]])}</bdi>`}</p><p class="r">الصحيحة: <bdi dir="ltr">${esc(Q[q].o[Q[q].a])}</bdi></p><p>${rich(Q[q].w)}</p><p class="en" style="white-space:pre-line">${rich(Q[q].s)}</p></div>`).join(''):'');
+  if(fx&&p>=75&&!un){const c=['#ff7a1a','#4fb3e8','#0b6b3a','#10223a'];for(let i=0;i<40;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*98}%;background:${c[i%4]};animation-delay:${Math.random()*.8}s`;b.onanimationend=()=>b.remove();document.body.append(b)}setTimeout(()=>document.querySelectorAll('.bit').forEach(b=>b.remove()),4500)}
+}
+function up(){const t=$('main');if(t.getBoundingClientRect().top<0)scrollTo(0,0);if($('qt'))$('qt').focus({preventScroll:true})}
+function pick(o){const q=id();if(S.on!=='exam'||did(q))return;
+  S.ans[q]=o;S.run=right(q)?S.run+1:0;S.max=Math.max(S.max,S.run);
+  right(q)?beep(660,880):beep(260,190);draw('just');$('next').focus({preventScroll:true});seeWhy()}
+function seeWhy(){const w=$('why').getBoundingClientRect(),n=$('next').parentNode.getBoundingClientRect(),o=w.bottom+12-(getComputedStyle($('next').parentNode).position==='sticky'?innerHeight-n.height:innerHeight);if(o>0)scrollBy({top:Math.min(o,Math.max(0,w.top-90)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function go(k){S.i=k;draw('new');up()}
+function finish(){S.on='end';beep(520,660,780);draw('new');up();scrollTo(0,0)}
+function next(){const L=S.list;if(L.every(did))return finish();
+  for(let k=1;k<=L.length;k++){const j=(S.i+k)%L.length;if(!did(L[j]))return go(j)}}
+
+$('chs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;
+  if(S.chs.length===NUMS.length)S.chs=[c];else if(S.chs.includes(c))S.chs=S.chs.filter(x=>x!==c);else S.chs.push(c);
+  if(!S.chs.length)S.chs=NUMS.slice();draw();$('chs').querySelector(`[data-c="${c}"]`).focus()};
+$('typ').onclick=e=>{const b=e.target.closest('button');if(b){S.typ=b.dataset.t;draw();$('typ').querySelector('[aria-pressed=true]').focus()}};
+$('num').onclick=e=>{const b=e.target.closest('button');if(b){const n=+b.dataset.n;S.num=n===pool().length?0:n;draw();$('num').querySelector('[aria-pressed=true]').focus()}};
+$('sec').onclick=e=>{const b=e.target.closest('button');if(b){S.sec=+b.dataset.s;draw();$('sec').querySelector('[aria-pressed=true]').focus()}};
+$('begin').onclick=()=>{beep(520);begin(mix(pool()).slice(0,count()))};
+$('snd').onclick=()=>{S.snd=!S.snd;$('snd').setAttribute('aria-pressed',S.snd);$('snd').textContent=S.snd?'الصوت مفعّل':'الصوت مغلق';beep(660);save()};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
+$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o)return pick(+b.dataset.o);
+  const f=({next,prev:()=>go(S.i-1),end:finish,back:()=>{S.on='exam';next()},retry:()=>begin(mix(S.list.filter(q=>!right(q)))),fresh:()=>{S.on='setup';draw();scrollTo(0,0);$('begin').focus({preventScroll:true})}})[b.id];if(f)f()};
+addEventListener('keydown',e=>{if(S.on!=='exam'||e.ctrlKey||e.metaKey||e.altKey)return;const k=+e.key-1,o=order(id());if(k>=0&&k<o.length)pick(o[k])});
+setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-last)/1000);last=n;
+  if(S.on!=='exam'||!S.sec||did(id())||document.hidden)return;
+  const q=id(),a=(q in S.left?S.left[q]:S.sec),b=a-dt;S.left[q]=b;
+  if(b<=0)return pick(-1);
+  if(Math.ceil(b)<Math.ceil(a)){if(b<=5)beep(440);save()}
+  clock()},200);
+const start=d=>{try{d=d&&d.ans?d:JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}if(d&&d.ans)S={...S,...d};draw()};
+start();
+}
+</script></body></html>
